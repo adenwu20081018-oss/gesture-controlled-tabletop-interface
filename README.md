@@ -1,48 +1,51 @@
 # Gesture-Controlled Tabletop Interface
 
-I built a webcam-based interface that lets me play my Java Guess Who game by pinching to select cards. Python tracks my hand, four-point calibration maps the camera view to the game window, and an Arduino Mega lights its onboard LED in response to character-card actions.
+I turned my Grade 11 Java game into a webcam-controlled version of *Guess Who*. I can point at a character with my index finger and pinch my thumb and finger together to flip the card. Holding the pinch counts as one click.
 
-![Character selection in the Java game](screenshots/game-selection.png)
+![The Java game board with one character crossed out after a selection](screenshots/game-selection.png)
 
-[Windows setup](docs/setup.md) · [Hardware files](hardware/README.md) · [Software checks](docs/testing.md)
+[Windows setup](docs/setup.md) · [Breadboard wiring](hardware/breadboard/README.md) · [Tests](docs/testing.md)
 
-## Why I built this
+## Why I brought the game back
 
-I first built Guess Who for my Grade 11 programming project, from the character artwork to the interface and music. I wanted to bring it back with a different way to play. Inspired by JARVIS, I set out to turn hand gestures into game controls, starting with the webcam on my laptop.
+I spent much of Grade 11 building *Guess Who*, from drawing the characters and designing the interface to making the music. When the assignment ended, I still wanted to do something with it. I kept thinking about the way Tony Stark moves things around with his hands in the JARVIS scenes. Could I project my game onto a table and let players point directly at the cards?
 
-## What I built
+I started with my laptop’s built-in webcam. It lets me use a patch of space in front of the camera as a virtual game board. The game runs on the laptop screen while I test the controls.
 
-- **Hand tracking and pinch detection.** I used OpenCV and MediaPipe to track my fingertip and detect a pinch as a selection.
-- **Four-point calibration.** I mapped a rectangle in the camera image to the game window so I could aim at cards from the calibrated area.
-- **Java game integration.** Python sends selections over TCP. Java runs the same button action for a pinch and a mouse click.
-- **Arduino feedback.** The Java game sends a USB-serial command to the Mega 2560 to trigger its onboard LED. I also built and tested a breadboard buzzer circuit using a standalone command.
+## How a pinch becomes a click
 
-## Hardware
+1. **Calibrate the play area.** I mark four corners in the camera preview. The software maps that area to the game window, so pointing near the top-left corner targets the top-left of the board.
+2. **Aim with one finger.** OpenCV captures the webcam feed. MediaPipe tracks 21 hand landmarks, and the position of my index fingertip determines where I’m pointing.
+3. **Pinch to select.** Python sends the mapped coordinates over a local TCP connection. The Java Swing game runs the same button action it uses for a mouse click.
+4. **Release to select again.** The detector waits for my fingers to separate before it accepts another pinch.
 
-The laptop and built-in webcam handle input. The ELEGOO Mega 2560 provides LED feedback and drives a 5 V active buzzer through a transistor circuit on a breadboard. Game-triggered buzzer audio is a future step.
+### Getting one click per pinch
 
-![Arduino Mega and breadboard buzzer wiring](hardware/breadboard/tabletop-wiring.png)
+A webcam sees a single pinch across several frames. If every frame triggered a click, I could flip a card and immediately flip it back.
 
-[Wiring and connections](hardware/breadboard/README.md) · [Parts list](docs/hardware-bom.md)
+I solved this in the [gesture detector](computer-vision/gesture_detector.py) by comparing the gap between my fingertips with the distance from my wrist to my middle knuckle. That ratio accounts for changes in how large my hand appears as it moves closer to the camera. The detector registers a pinch below 30% and waits for the gap to widen past 45% before it resets. The space between those thresholds helps keep small finger movements from triggering another click.
 
-## Running it
+## Hardware feedback
 
-Start with the [Windows setup guide](docs/setup.md). It covers JDK 17, Python 3.12, building the game with `build-phase7a.ps1`, and calibrating the webcam. Run the commands from the repository root so the game can find its assets. The Arduino is optional for mouse and gesture control.
+The game works with just a laptop and webcam. I added an **ELEGOO Mega 2560** to give players a physical response when they select a character. Java sends a command over USB serial, and the Mega flashes its onboard LED.
 
-| Folder | Contents |
-| --- | --- |
-| `src/` | Java game and gesture input integration |
-| `computer-vision/` | Hand tracking, pinch detection and calibration |
-| `arduino/` | Mega firmware and Java serial controller |
-| `hardware/` | Breadboard wiring, KiCad PCB and tabletop CAD concept |
-| `assets/` | Game artwork and audio |
-| `screenshots/` | Captures from the Java game |
-| `docs/`, `tests/` | Setup guides and verification |
+I also built a transistor circuit on a breadboard to drive a 5 V active buzzer from pin D8. I tested the buzzer with the standalone `BUZZ` command. Game actions currently trigger only the LED.
 
-## Next steps
+![Wiring diagram for the Mega 2560 and the transistor-driven breadboard buzzer](hardware/breadboard/tabletop-wiring.png)
 
-- [Test tabletop projection](docs/projector-setup.md) with an external webcam and check the alignment between the projected image and the calibrated input area.
-- Connect buzzer feedback to game actions.
-- Fabricate and test the [KiCad buzzer-driver PCB](hardware/kicad/buzzer-driver-pcb/).
+[Wiring diagram and connections](hardware/breadboard/README.md) · [Parts list](docs/hardware-bom.md)
 
-![KiCad render of the buzzer-driver PCB](hardware/kicad/buzzer-driver-pcb/images/pcb-isometric.png)
+## Try it on Windows
+
+Follow the [Windows setup guide](docs/setup.md) for the full PowerShell commands. Run them from the repository root so Java can find the artwork and audio.
+
+1. Install **JDK 17** and **64-bit Python 3.12**. Set up the Python environment and download the hand tracking model.
+2. Build the game with `build-phase7a.ps1` and launch Java. You can try the game with a mouse immediately.
+3. Leave Java running and start the [Python tracker](computer-vision/README.md) in a second terminal with `--connect-java --calibrate`.
+4. In the preview, click **top left → top right → bottom right → bottom left** around an area you can comfortably reach. Open your fingers, aim, then pinch and release.
+
+With the preview focused, press **S** to save calibration, **C** to recalibrate or **Q** to quit tracking.
+
+## From laptop to tabletop
+
+I’ve tested mouse and webcam controls on my laptop with the Mega’s LED responding to card selections. My next step is to [project the board onto a table](docs/projector-setup.md) and mount an external webcam above it. I’ll check whether pointing at cards along the edges and in the corners selects the right character, then connect the buzzer to game actions.
