@@ -6,6 +6,22 @@ I turned my Grade 11 Java game into a webcam-controlled version of *Guess Who*. 
 
 [Windows setup](docs/setup.md) · [Breadboard wiring](hardware/breadboard/README.md) · [Tests](docs/testing.md)
 
+## Demo
+
+Click a thumbnail to watch the video on Google Drive.
+
+[![Video: the hand tracking preview with hand landmarks drawn, next to the game board](screenshots/demo/gameplay.jpg)](https://drive.google.com/file/d/1ZWxYlc3erB5WgYECsagjWxM-hWfhC-0c/view)
+
+**Hand tracking during a game.** The preview draws the hand landmarks and calibrated play area beside the board.
+
+| [![Video: a pinch tracked in the camera preview](screenshots/demo/pinch-tracking.jpg)](https://drive.google.com/file/d/1wFvPHXVT2Bbh91l8pyO3IP406h2XLSjl/view) | [![Video: the Choose Your Agent screen with some characters excluded](screenshots/demo/choose-agent.jpg)](https://drive.google.com/file/d/1jRBs8R7FX8z7t71bWwJgLmFhlGUFhoJt/view) |
+| :---: | :---: |
+| **Tracking a pinch** | **Choosing agents** |
+| [![Video: the calibrated tracker running over the title screen](screenshots/demo/calibrated-start.jpg)](https://drive.google.com/file/d/1WNXhJK0-6fReU8zR98qHUTdI8uqZIWPi/view) | [![Photo: four calibration corners marked in the camera preview](screenshots/demo/calibration.jpg)](screenshots/demo/calibration.jpg) |
+| **Calibrated and connected to Java** | **The four calibration corners** (photo) |
+
+[All demo files on Google Drive](https://drive.google.com/drive/folders/11WTAvljABb2RCU20W887P1rQv4z4SQlM?usp=sharing)
+
 ## Why I brought the game back
 
 I spent much of Grade 11 building *Guess Who*, from drawing the characters and designing the interface to making the music. When the assignment ended, I still wanted to do something with it. I kept thinking about the way Tony Stark moves things around with his hands in the JARVIS scenes. Could I project my game onto a table and let players point directly at the cards?
