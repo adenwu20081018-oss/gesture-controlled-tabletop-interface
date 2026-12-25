@@ -10,7 +10,7 @@ I turned my Grade 11 Java game into a webcam-controlled version of *Guess Who*. 
 
 Click a thumbnail to watch the video on Google Drive.
 
-[![Video: the hand tracking preview with hand landmarks drawn, next to the game board](screenshots/demo/hand-tracking.jpg)](https://drive.google.com/file/d/1ZWxYlc3erB5WgYECsagjWxM-hWfhC-0c/view)
+[![Video: Guess Who title screen; click to watch the hand tracking demo](screenshots/demo/title-demo.jpg)](https://drive.google.com/file/d/1ZWxYlc3erB5WgYECsagjWxM-hWfhC-0c/view)
 
 **Hand tracking during a game.** The preview draws the hand landmarks and calibrated play area beside the board.
 
