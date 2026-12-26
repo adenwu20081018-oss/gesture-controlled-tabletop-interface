@@ -51,6 +51,12 @@ I also built a transistor circuit on a breadboard to drive a 5 V active buzzer f
 
 [Wiring diagram and connections](hardware/breadboard/README.md) · [Parts list](docs/hardware-bom.md)
 
+### Buzzer-driver PCB
+
+I designed this PCB in KiCad to bring the working breadboard buzzer circuit onto a dedicated board. The [editable schematic and routed PCB files](hardware/kicad/buzzer-driver-pcb/) include the components, footprints and copper traces. The board has not been fabricated yet.
+
+![KiCad render of the buzzer-driver PCB](hardware/kicad/buzzer-driver-pcb/images/pcb-isometric.png)
+
 ## Try it on Windows
 
 Follow the [Windows setup guide](docs/setup.md) for the full PowerShell commands. Run them from the repository root so Java can find the artwork and audio.
