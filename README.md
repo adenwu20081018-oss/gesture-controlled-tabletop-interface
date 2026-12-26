@@ -55,7 +55,17 @@ I also built a transistor circuit on a breadboard to drive a 5 V active buzzer f
 
 I designed this PCB in KiCad to bring the working breadboard buzzer circuit onto a dedicated board. The [editable schematic and routed PCB files](hardware/kicad/buzzer-driver-pcb/) include the components, footprints and copper traces. The board has not been fabricated yet.
 
-![KiCad render of the buzzer-driver PCB](hardware/kicad/buzzer-driver-pcb/images/pcb-isometric.png)
+| 3D render | Copper layout |
+| :---: | :---: |
+| [![KiCad 3D render of the buzzer-driver PCB](hardware/kicad/buzzer-driver-pcb/images/pcb-isometric.png)](hardware/kicad/buzzer-driver-pcb/images/pcb-isometric.png) | [![Front copper traces and component footprints](hardware/kicad/buzzer-driver-pcb/images/pcb-layout.png)](hardware/kicad/buzzer-driver-pcb/images/pcb-layout.png) |
+| **Top** | **Bottom** |
+| [![Top view of the PCB render](hardware/kicad/buzzer-driver-pcb/images/pcb-top.png)](hardware/kicad/buzzer-driver-pcb/images/pcb-top.png) | [![Bottom view of the PCB render with its ground plane](hardware/kicad/buzzer-driver-pcb/images/pcb-bottom.png)](hardware/kicad/buzzer-driver-pcb/images/pcb-bottom.png) |
+
+*These are KiCad renders, not photos of a built board. Click an image to see it full size.*
+
+The two-layer, 54 × 38 mm board takes D8, 5 V and GND from the Mega. A transistor switches the buzzer, a 470 Ω resistor feeds its base, a 10 kΩ pull-down keeps the buzzer off by default, and a 1N4007 diode protects against voltage spikes.
+
+[Schematic](hardware/kicad/buzzer-driver-pcb/images/buzzer-driver.svg) · [KiCad files and design notes](hardware/kicad/buzzer-driver-pcb/README.md)
 
 ## Try it on Windows
 
